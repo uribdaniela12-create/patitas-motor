@@ -35,3 +35,7 @@ Frente → Lola → Toby → Mía ← final. Al retirar a Lola, frente → Toby 
 
     Cola: 18.663ms
     Arreglo: 641.792ms
+
+## MiniReto 6 · Simular turnos con prioridades
+
+Orden manual y observado con un consultorio y turnos de 20 minutos. Toby 8:00, Luna 8:20, Kira 8:40, Rocky 9:00, Max 9:20, Simón 9:40 y Nala 10:00. Rocky llega justo al quedar libre el consultorio. Urgencias esperan (10+15+0)/3 = 8,33 min y generales (0+75+80+80)/4 = 58,75 min.
