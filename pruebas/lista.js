@@ -22,3 +22,26 @@ for (const inicio of [true, false]) {
     validar(l, a);
   }
 }
+const l = new Lista();
+function quitar(v, a) {
+  const existe = l.aArreglo().includes(v);
+  assert.equal(
+    l.eliminar((x) => x === v),
+    existe ? v : null,
+  );
+  validar(l, a);
+}
+quitar(1, []);
+l.agregarAlInicio(1);
+quitar(1, []);
+for (const i of [1, 2, 3]) l.agregarAlFinal(i);
+l.insertarDespuesDe((x) => x === 3, 4);
+validar(l, [1, 2, 3, 4]);
+quitar(9, [1, 2, 3, 4]);
+quitar(2, [1, 3, 4]);
+quitar(1, [3, 4]);
+quitar(4, [3]);
+assert.equal(
+  l.buscar((x) => x === 3),
+  3,
+);
