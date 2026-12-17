@@ -39,3 +39,19 @@ Frente → Lola → Toby → Mía ← final. Al retirar a Lola, frente → Toby 
 ## MiniReto 6 · Simular turnos con prioridades
 
 Orden manual y observado con un consultorio y turnos de 20 minutos. Toby 8:00, Luna 8:20, Kira 8:40, Rocky 9:00, Max 9:20, Simón 9:40 y Nala 10:00. Rocky llega justo al quedar libre el consultorio. Urgencias esperan (10+15+0)/3 = 8,33 min y generales (0+75+80+80)/4 = 58,75 min.
+
+
+## MiniReto 7 · Deshacer y rehacer cambios
+
+Dos pilas de nodos permiten insertar y quitar por la cabeza en O(1). El editor guarda copias de la secuencia de referencias para restaurar la posición exacta en O(n).
+
+Acción | Deshacer | Rehacer | Historial
+---|---|---|---
++A | +A | — | A
++B | +A +B | — | AB
+−A | +A +B −A | — | B
+Deshacer | +A +B | −A | AB
+Deshacer | +A | −A +B | A
+Rehacer | +A +B | −A | AB
++C | +A +B +C | — | ABC
+Rehacer | +A +B +C | — | ABC
