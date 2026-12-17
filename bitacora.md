@@ -27,3 +27,11 @@ Agregar al inicio | O(1) | O(n)
 Acceder a k | O(k) | O(1)
 Buscar | O(n) | O(n)
 Eliminar primera | O(1) | O(n)
+
+
+## MiniReto 5 · Comparar colas FIFO
+
+Frente → Lola → Toby → Mía ← final. Al retirar a Lola, frente → Toby → Mía ← final. Encolar y desencolar con enlaces cuestan O(1). push es O(1) amortizado y shift O(n) por desplazamiento. Tiempos de 100.000 entradas y salidas.
+
+    Cola: 18.663ms
+    Arreglo: 641.792ms
