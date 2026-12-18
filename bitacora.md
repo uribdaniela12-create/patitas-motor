@@ -89,3 +89,8 @@ Tamaño almacenado | O(1) / O(1) | O(n) / O(n)
 Costo | O(n) / O(1) | O(n) / O(n)
 Buscar | O(n) / O(1) | O(n) / O(n)
 Imprimir al revés | O(n) / O(n) con copia | O(n) / O(n)
+
+
+## MiniReto 12 · v1.0 · Demostración y pruebas integradas
+
+Los retos 1 a 4 enlazan nodos, mantienen extremos, corrigen enlaces y separan historiales por clave. Del 5 al 8 se usan colas para conservar orden, dos prioridades, pilas para deshacer y un editor para corregir asignaciones. Del 9 al 12 se recorre el árbol, se buscan rutas, se compara la recursión con ciclos y se integra la demostración.
