@@ -77,3 +77,15 @@ Una hoja aporta su número de servicios, imprime su nombre y precios, y tiene pr
 ## MiniReto 10 · Buscar servicios, rutas y paquetes
 
 La búsqueda se detiene al encontrar el nombre. Una hoja sin coincidencia devuelve null. La ruta se arma al regresar. Cirugías cuesta $780.000 antes de descuento y $702.000 después. Descontar también en las hijas daría $631.800. La suma interna mantiene tarifas completas.
+
+
+## MiniReto 11 · Contrastar lista iterativa y recursiva
+
+Cada llamada guarda un nodo hasta que siguiente es null. Imprimir al regresar invierte el orden. Con 100.000 nodos se observa RangeError al superar la pila de Node. El motor usa ciclos para historiales grandes y reserva la recursión para trazas pequeñas.
+
+Operación | Iterativa tiempo / espacio | Recursiva tiempo / espacio
+---|---|---
+Tamaño almacenado | O(1) / O(1) | O(n) / O(n)
+Costo | O(n) / O(1) | O(n) / O(n)
+Buscar | O(n) / O(1) | O(n) / O(n)
+Imprimir al revés | O(n) / O(n) con copia | O(n) / O(n)

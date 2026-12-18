@@ -62,4 +62,25 @@ module.exports = class ListaEnlazada {
     }
     return null;
   }
+  tamanioRecursivo() {
+    const contar = (n) => (n ? 1 + contar(n.siguiente) : 0);
+    return contar(this.cabeza);
+  }
+  costoTotalRecursivo() {
+    const sumar = (n) => (n ? n.dato.costo + sumar(n.siguiente) : 0);
+    return sumar(this.cabeza);
+  }
+  buscarRecursivo(fn) {
+    const buscar = (n) =>
+      !n ? null : fn(n.dato) ? n.dato : buscar(n.siguiente);
+    return buscar(this.cabeza);
+  }
+  imprimirAlReves(imprimir = console.log) {
+    function visitar(n) {
+      if (!n) return;
+      visitar(n.siguiente);
+      imprimir(n.dato);
+    }
+    visitar(this.cabeza);
+  }
 };
