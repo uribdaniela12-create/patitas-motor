@@ -55,3 +55,15 @@ Deshacer | +A | −A +B | A
 Rehacer | +A +B | −A | AB
 +C | +A +B +C | — | ABC
 Rehacer | +A +B +C | — | ABC
+
+
+## MiniReto 8 · v0.2 · Integrar recepción e historiales
+
+El control de Toby se registra por error en Lola. Deshacer recupera el historial anterior y la corrección asigna el turno a Toby. Un turno sin tarifa usa cero provisional y queda marcado como pendiente.
+
+Estructura | Regla | Uso | Costo
+---|---|---|---
+Lista | Secuencial | Historial | agregar O(1), buscar O(n)
+Cola | FIFO | Turnos por prioridad | entrada y salida O(1)
+Pila | LIFO | Correcciones | apilar y quitar O(1)
+Map | Clave | Mascota | consulta esperada O(1)

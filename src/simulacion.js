@@ -40,4 +40,31 @@ function simular() {
   }
   return atendidos;
 }
-simular();
+const Editor = require("./dominio/Editor"),
+  { cargar, mostrar } = require("./reporte");
+function registrar(turnos) {
+  const registro = cargar(),
+    e = new Editor(registro);
+  for (const t of turnos) {
+    const dato = {
+      fecha: "Sábado " + t.inicio,
+      motivo: t.motivo,
+      veterinario: "Sin dato",
+      costo: 0,
+      pendiente: true,
+    };
+    if (t.mascota === "Toby") {
+      e.agregar("Lola", dato);
+      console.log("Error de asignación a Lola. Deshacer", e.deshacer());
+      console.log("Comprobación de rehacer", e.rehacer());
+      e.deshacer();
+    }
+    e.agregar(t.mascota, dato);
+  }
+  return registro;
+}
+if (require.main === module) {
+  mostrar(registrar(simular()));
+  new Recepcion().llamarSiguiente();
+}
+module.exports = { registrar, simular };
