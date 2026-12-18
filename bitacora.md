@@ -67,3 +67,8 @@ Lista | Secuencial | Historial | agregar O(1), buscar O(n)
 Cola | FIFO | Turnos por prioridad | entrada y salida O(1)
 Pila | LIFO | Correcciones | apilar y quitar O(1)
 Map | Clave | Mascota | consulta esperada O(1)
+
+
+## MiniReto 9 · Recorrer el catálogo recursivamente
+
+Una hoja aporta su número de servicios, imprime su nombre y precios, y tiene profundidad 1. Cada llamada baja a una hija. Al regresar se suman cantidades, se continúa la impresión con sangría o se suma 1 al máximo de las hijas. Pila de llamadas, Cirugías → Esterilización → devuelve 2 → Cirugías → Limpieza dental → devuelve 1 → Cirugías devuelve 3. El examen ocular de ejemplo ($80.000) cambia el conteo de 9 a 10 y la profundidad de 3 a 4.
