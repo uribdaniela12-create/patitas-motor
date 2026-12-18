@@ -72,3 +72,8 @@ Map | Clave | Mascota | consulta esperada O(1)
 ## MiniReto 9 · Recorrer el catálogo recursivamente
 
 Una hoja aporta su número de servicios, imprime su nombre y precios, y tiene profundidad 1. Cada llamada baja a una hija. Al regresar se suman cantidades, se continúa la impresión con sangría o se suma 1 al máximo de las hijas. Pila de llamadas, Cirugías → Esterilización → devuelve 2 → Cirugías → Limpieza dental → devuelve 1 → Cirugías devuelve 3. El examen ocular de ejemplo ($80.000) cambia el conteo de 9 a 10 y la profundidad de 3 a 4.
+
+
+## MiniReto 10 · Buscar servicios, rutas y paquetes
+
+La búsqueda se detiene al encontrar el nombre. Una hoja sin coincidencia devuelve null. La ruta se arma al regresar. Cirugías cuesta $780.000 antes de descuento y $702.000 después. Descontar también en las hijas daría $631.800. La suma interna mantiene tarifas completas.

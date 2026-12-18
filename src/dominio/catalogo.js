@@ -50,3 +50,40 @@ assert.equal(contarServicios(catalogo), 10);
 assert.equal(profundidad(catalogo), 4);
 if (require.main === module) listarCatalogo(catalogo);
 module.exports = { catalogo, contarServicios, listarCatalogo, profundidad };
+function rutaDeServicio(c, n) {
+  if (c.servicios.some((s) => s.nombre === n)) return [c.nombre, n];
+  for (const h of c.subcategorias) {
+    const ruta = rutaDeServicio(h, n);
+    if (ruta) return [c.nombre, ...ruta];
+  }
+  return null;
+}
+function buscarServicio(c, n) {
+  const local = c.servicios.find((s) => s.nombre === n);
+  if (local) return local;
+  for (const h of c.subcategorias) {
+    const s = buscarServicio(h, n);
+    if (s) return s;
+  }
+  return null;
+}
+function suma(c) {
+  return (
+    c.servicios.reduce((t, s) => t + s.precio, 0) +
+    c.subcategorias.reduce((t, h) => t + suma(h), 0)
+  );
+}
+function precioPaquete(c) {
+  return suma(c) * 0.9;
+}
+function serviciosEnRango(c, min, max) {
+  return c.servicios
+    .filter((s) => s.precio >= min && s.precio <= max)
+    .concat(c.subcategorias.flatMap((h) => serviciosEnRango(h, min, max)));
+}
+Object.assign(module.exports, {
+  rutaDeServicio,
+  buscarServicio,
+  precioPaquete,
+  serviciosEnRango,
+});
